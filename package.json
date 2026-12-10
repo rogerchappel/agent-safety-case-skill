@@ -36,7 +36,8 @@
     "CONTRIBUTING.md",
     "CHANGELOG.md",
     "scripts",
-    "test"
+    "test",
+    "package.json"
   ],
   "repository": {
     "type": "git",
