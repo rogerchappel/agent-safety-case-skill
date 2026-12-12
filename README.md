@@ -26,7 +26,9 @@ npm run release:check
 
 `npm run release:readiness` verifies the committed lockfile, package metadata, CLI bin metadata,
 support docs, fixtures, examples, CI presence, and the npm files allowlist.
-`npm run package:smoke` verifies the bin target and dry-run tarball contents.
+`npm run package:smoke` verifies the bin target and inspects the package contents
+with `npm pack --dry-run`. This is a local packaging check only: it does not
+create a tarball or publish anything to npm.
 
 ## Verification
 
@@ -38,8 +40,10 @@ npm run check
 npm test
 npm run smoke
 npm run release:check
-npm pack --dry-run
 ```
+
+The `package:smoke` step inside `release:check` already performs the local
+`npm pack --dry-run` inspection; it does not publish the package.
 
 ## CLI
 
